@@ -1,0 +1,31 @@
+#!/bin/sh
+# Maven Wrapper script
+
+# Resolve project base directory
+PRG="$0"
+while [ -h "$PRG" ]; do
+    ls=$(ls -ld "$PRG")
+    link=$(expr "$ls" : '.*-> \(.*\)$')
+    if expr "$link" : '/.*' > /dev/null; then
+        PRG="$link"
+    else
+        PRG="$(dirname "$PRG")/$link"
+    fi
+done
+SAVED="$(pwd)"
+cd "$(dirname "$PRG")/" >/dev/null || exit
+APP_HOME="$(pwd -P)"
+cd "$SAVED" >/dev/null || exit
+
+# Download Maven if not present
+MAVEN_VERSION=3.9.6
+MAVEN_HOME="$APP_HOME/.mvn/wrapper/maven-wrapper.jar"
+MAVEN_WRAPPER_JAR="$MAVEN_HOME/apache-maven-wrapper.jar"
+
+if [ ! -f "$MAVEN_WRAPPER_JAR" ]; then
+    mkdir -p "$APP_HOME/.mvn/wrapper"
+    curl -fsSL "https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar" -o "$MAVEN_WRAPPER_JAR" 2>/dev/null || \
+    powershell -Command "Invoke-WebRequest -Uri 'https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar' -OutFile '$MAVEN_WRAPPER_JAR'"
+fi
+
+exec java -jar "$MAVEN_WRAPPER_JAR" "$@"
